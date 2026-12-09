@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://limeare.com/sitemap.txt
