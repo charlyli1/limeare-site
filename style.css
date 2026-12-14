@@ -1,25 +1,25 @@
 @charset "UTF-8";
 /* ==================================================================
-   LIMEA REAL ESTATE · maquette B « Nuit »
-   Titres : Bodoni Moda (didone, optique variable)
-   Texte  : Ysabeau Office (linéale humaniste de Christian Thalmann)
-   Marine des logos, ivoire et pierre. Aucun filet, aucun tiret.
+   LIMEA REAL ESTATE · maquette C « Vert »
+   Une seule famille : Newsreader (Production Type), optique variable.
+   Vert profond, ivoire et laiton. Trois aplats : vert, ivoire, vert.
+   Aucun filet, aucun tiret. Survols courts et sobres.
    ================================================================== */
 
 :root {
-  --nuit: #242846;            /* monogramme rond : le cercle se fond dans le fond */
-  --encre: #1B1D42;           /* logotype Liméa */
-  --ivoire: #EFEBE3;
-  --pierre: #E3DCCF;
-  --clair: rgba(239, 235, 227, .76);
-  --pale: rgba(239, 235, 227, .52);
-  --gris: #585B72;
-  --alerte: #E9B8B0;
-  --display: "Bodoni Moda", "Bodoni 72", Didot, serif;
-  --texte: "Ysabeau Office", Optima, "Gill Sans", sans-serif;
+  --vert: #0B3126;            /* fond des sections sombres, disque du monogramme */
+  --ivoire: #F1ECE2;
+  --pierre: #E5DDCD;
+  --laiton: #C9B07C;          /* intitulés sur fond vert, survol des boutons */
+  --blanc: #FFFFFF;            /* tous les textes sur fond vert */
+  --clair: var(--blanc);
+  --pale: var(--blanc);
+  --gris: #4F5D56;            /* mentions secondaires sur ivoire */
+  --alerte: #F0BDB4;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --marge: clamp(24px, 6vw, 96px);
-  --img-monogramme: url("assets/limea-monogramme.png");
-  --img-limea: url("assets/limea-logo.png");
+  --img-monogramme: url("assets/limea-monogramme-vert.png");
+  --img-limea: url("assets/limea-logo-vert.png");
   --img-horiz: url("assets/horiz-logo.svg");
   --img-axel: url("assets/axel-fagon.jpg");
   --img-charly: url("assets/charly-leggeri.jpg");
@@ -29,15 +29,15 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--nuit);
-  color: var(--ivoire);
-  font-family: var(--texte);
-  font-size: 17px;
+  background: var(--vert);
+  color: var(--blanc);
+  font-family: var(--serif);
+  font-size: 18px;
   font-weight: 400;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.65;
   font-kerning: normal;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
 }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
 fieldset { border: 0; min-width: 0; }
@@ -45,16 +45,16 @@ ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 [hidden] { display: none !important; }
-::selection { background: var(--ivoire); color: var(--nuit); }
+::selection { background: var(--laiton); color: var(--vert); }
 :focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
 
 /* ---------- Éléments communs ---------- */
 .label {
-  font-family: var(--texte);
+  font-family: var(--serif);
   font-weight: 600;
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.6;
-  letter-spacing: .32em;
+  letter-spacing: .2em;
   text-transform: uppercase;
 }
 .colonne {
@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .logo-horiz { background-image: var(--img-horiz); aspect-ratio: 134 / 32; }
 .en-blanc { filter: brightness(0) invert(1); }
 
-/* ---------- Ouverture ---------- */
+/* ---------- Ouverture et activité : un seul aplat vert ---------- */
 .ouverture {
   min-height: 100svh;
   display: flex;
@@ -78,44 +78,40 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   justify-content: center;
   padding: clamp(56px, 9vh, 104px) var(--marge);
   text-align: center;
-  background: var(--nuit);
 }
-.ouverture .monogramme { width: 68px; }
-.ouverture .nom-societe { margin-top: 20px; color: var(--clair); }
+.ouverture .monogramme { width: 72px; }
+.ouverture .nom-societe { margin-top: 20px; color: var(--laiton); }
 .ouverture h1 {
   margin-top: clamp(56px, 9vh, 108px);
-  max-width: 17ch;
-  font-family: var(--display);
+  max-width: 18ch;
   font-weight: 400;
-  font-size: clamp(40px, 5.4vw, 80px);
+  font-size: clamp(40px, 5.2vw, 76px);
   line-height: 1.1;
-  letter-spacing: -.005em;
+  letter-spacing: -.012em;
   text-wrap: balance;
 }
 .ouverture .chapo {
   margin-top: clamp(36px, 5vh, 52px);
-  max-width: 60ch;
-  font-size: clamp(17px, 1.3vw, 19px);
-  line-height: 1.8;
+  max-width: 58ch;
+  font-size: clamp(18px, 1.35vw, 20px);
+  line-height: 1.7;
   color: var(--clair);
 }
-.ouverture .chapo strong { font-weight: 600; color: var(--ivoire); }
+.ouverture .chapo strong { font-weight: 600; color: var(--blanc); }
 
-/* ---------- Activité ---------- */
 .activite {
-  padding-block: clamp(112px, 14vw, 200px);
-  background: var(--encre);
+  padding-block: clamp(64px, 8vw, 120px) clamp(112px, 14vw, 200px);
   text-align: center;
 }
 .activite .logo-limea { width: 150px; margin-inline: auto; }
-.activite .sous-titre { margin-top: 22px; color: var(--pale); }
+.activite .sous-titre { margin-top: 22px; color: var(--laiton); }
 .activite h2 {
   margin: clamp(48px, 6vw, 76px) auto 0;
   max-width: 22ch;
-  font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(32px, 3.7vw, 56px);
+  font-size: clamp(32px, 3.6vw, 54px);
   line-height: 1.15;
+  letter-spacing: -.008em;
   text-wrap: balance;
 }
 .activite .intro {
@@ -130,36 +126,33 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   gap: 64px clamp(40px, 5vw, 88px);
 }
 .phase h3 {
-  font-family: var(--display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(26px, 2.3vw, 34px);
+  font-size: clamp(28px, 2.4vw, 36px);
   line-height: 1.2;
+  color: var(--laiton);
 }
-.phase dl { margin-top: 44px; }
+.phase dl { margin-top: 40px; }
 .phase dt {
   font-weight: 600;
-  font-size: 12px;
-  line-height: 1.6;
-  letter-spacing: .24em;
-  text-transform: uppercase;
+  font-size: 19px;
+  line-height: 1.4;
 }
 .phase dd {
-  margin: 10px auto 38px;
+  margin: 8px auto 34px;
   max-width: 30ch;
-  font-size: 15.5px;
-  line-height: 1.7;
+  font-size: 16.5px;
+  line-height: 1.6;
   color: var(--pale);
 }
 .phase dd:last-child { margin-bottom: 0; }
 .pour-qui { margin-top: clamp(96px, 12vw, 160px); }
-.pour-qui .label { color: var(--pale); }
+.pour-qui .label { color: var(--laiton); }
 .pour-qui p:not(.label) {
   margin: 24px auto 0;
   max-width: 26ch;
-  font-family: var(--display);
   font-style: italic;
-  font-size: clamp(26px, 2.7vw, 40px);
+  font-size: clamp(27px, 2.7vw, 40px);
   line-height: 1.3;
   text-wrap: balance;
 }
@@ -168,25 +161,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin-top: clamp(72px, 9vw, 120px);
   padding: 22px 46px;
   background: var(--ivoire);
-  color: var(--nuit);
+  color: var(--vert);
   font-weight: 600;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
-  letter-spacing: .32em;
+  letter-spacing: .2em;
   text-transform: uppercase;
-  transition: background-color .35s ease, color .35s ease, box-shadow .35s ease;
+  transition: background-color .2s ease-out;
 }
 .bouton:hover,
-.bouton:focus-visible {
-  background: transparent;
-  color: var(--ivoire);
-  box-shadow: inset 0 0 0 1px var(--ivoire);
-}
+.bouton:focus-visible { background: var(--laiton); }
 
-/* ---------- Nos marques ---------- */
-.marques { background: var(--ivoire); color: var(--nuit); }
+/* ---------- Aplat ivoire : marques, valeurs, associés ---------- */
+.marques,
+.valeurs,
+.associes { background: var(--ivoire); color: var(--vert); }
+
 .marques-titre {
-  padding: clamp(88px, 10vw, 136px) var(--marge) clamp(52px, 6vw, 72px);
+  padding: clamp(96px, 11vw, 144px) var(--marge) clamp(52px, 6vw, 72px);
   text-align: center;
   color: var(--gris);
 }
@@ -200,40 +192,41 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   min-height: clamp(440px, 64vh, 640px);
   padding: 72px clamp(24px, 5vw, 88px);
   text-align: center;
-  transition: background-color .45s ease;
+  transition: background-color .25s ease-out;
 }
 .marque--limea { background: var(--ivoire); }
 .marque--horiz { background: var(--pierre); }
-.marque--limea:hover { background: #E8E3D9; }
-.marque--horiz:hover { background: #DCD4C5; }
+.marque--limea:hover { background: #EAE4D8; }
+.marque--horiz:hover { background: #DED5C3; }
 .marque .label { color: var(--gris); }
 .marque .logo-limea { width: 190px; margin-top: 44px; }
 .marque .logo-horiz { width: 196px; margin-top: 44px; }
 .marque .texte {
   margin-top: 40px;
   max-width: 34ch;
-  font-family: var(--display);
   font-size: clamp(20px, 1.6vw, 24px);
   line-height: 1.45;
 }
 .marque .action {
   margin-top: 48px;
   font-weight: 600;
-  font-size: 12px;
-  letter-spacing: .32em;
+  font-size: 13px;
+  letter-spacing: .2em;
   text-transform: uppercase;
-  transition: letter-spacing .5s ease;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .2s ease-out;
 }
 .marque:hover .action,
-.marque:focus-visible .action { letter-spacing: .46em; }
+.marque:focus-visible .action { text-decoration-color: currentColor; }
 
-/* ---------- Valeurs ---------- */
 .valeurs {
-  padding-block: clamp(112px, 13vw, 190px);
-  background: var(--nuit);
+  padding-block: clamp(120px, 14vw, 200px) clamp(40px, 5vw, 72px);
   text-align: center;
 }
-.valeurs .label { color: var(--pale); }
+.valeurs .label { color: var(--gris); }
 .valeurs ul {
   margin-top: clamp(52px, 6vw, 84px);
   display: flex;
@@ -242,17 +235,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   gap: 24px 48px;
 }
 .valeurs li {
-  font-family: var(--display);
   font-style: italic;
-  font-size: clamp(30px, 3vw, 46px);
+  font-size: clamp(32px, 3.1vw, 48px);
   line-height: 1.1;
 }
 
-/* ---------- Associés ---------- */
 .associes {
-  padding-block: clamp(112px, 13vw, 190px);
-  background: var(--ivoire);
-  color: var(--nuit);
+  padding-block: clamp(96px, 11vw, 160px) clamp(120px, 14vw, 200px);
   text-align: center;
 }
 .associes > .label { color: var(--gris); }
@@ -274,24 +263,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .portrait--axel { background-image: var(--img-axel); }
 .portrait--charly { background-image: var(--img-charly); }
-.associe figcaption { margin-top: 32px; }
+.associe figcaption { margin-top: 30px; }
 .associe .nom {
-  font-family: var(--display);
-  font-size: clamp(26px, 2.2vw, 32px);
+  font-size: clamp(27px, 2.2vw, 32px);
   line-height: 1.2;
 }
-.associe .fonction { margin-top: 12px; color: var(--gris); }
-.associe .profil { margin-top: 14px; font-size: 16px; color: var(--gris); }
+.associe .fonction { margin-top: 10px; color: var(--gris); }
 
 /* ---------- Pied de page ---------- */
 .pied {
   padding: clamp(88px, 10vw, 128px) var(--marge) 48px;
-  background: var(--encre);
+  background: var(--vert);
   color: var(--clair);
   text-align: center;
 }
-.pied .monogramme { width: 48px; margin-inline: auto; }
-.pied .nom-societe { margin-top: 18px; color: var(--ivoire); }
+.pied .monogramme { width: 52px; margin-inline: auto; }
+.pied .nom-societe { margin-top: 18px; color: var(--laiton); }
 .pied-liens {
   margin-top: 52px;
   display: flex;
@@ -299,15 +286,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   justify-content: center;
   gap: 16px 48px;
   font-weight: 600;
-  font-size: 11.5px;
-  letter-spacing: .28em;
+  font-size: 12.5px;
+  letter-spacing: .18em;
   text-transform: uppercase;
 }
 .pied-liens a,
-.pied-liens button { color: var(--clair); text-transform: inherit; letter-spacing: inherit; transition: color .3s ease; }
+.pied-liens button { color: var(--clair); text-transform: inherit; letter-spacing: inherit; transition: color .2s ease-out; }
 .pied-liens a:hover,
-.pied-liens button:hover { color: var(--ivoire); }
-.pied .copyright { margin-top: 60px; font-size: 13px; color: var(--pale); }
+.pied-liens button:hover { color: var(--laiton); }
+.pied .copyright { margin-top: 60px; font-size: 14px; color: var(--pale); }
 
 /* ---------- Fenêtres ---------- */
 .fenetre {
@@ -322,11 +309,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   border: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--nuit);
-  color: var(--ivoire);
+  background: var(--vert);
+  color: var(--blanc);
 }
-.fenetre::backdrop { background: rgba(27, 29, 66, .7); }
-.fenetre[open] { animation: fondu .4s ease both; }
+.fenetre::backdrop { background: rgba(11, 49, 38, .7); }
+.fenetre[open] { animation: fondu .2s ease-out both; }
 @keyframes fondu { from { opacity: 0; } to { opacity: 1; } }
 html:has(.fenetre[open]) { overflow: hidden; }
 .fenetre-barre {
@@ -336,13 +323,13 @@ html:has(.fenetre[open]) { overflow: hidden; }
 }
 .fermer {
   font-weight: 600;
-  font-size: 11.5px;
-  letter-spacing: .32em;
+  font-size: 12.5px;
+  letter-spacing: .2em;
   text-transform: uppercase;
   color: var(--clair);
-  transition: color .3s ease;
+  transition: color .2s ease-out;
 }
-.fermer:hover { color: var(--ivoire); }
+.fermer:hover { color: var(--laiton); }
 .fenetre-corps {
   max-width: 720px;
   margin-inline: auto;
@@ -352,12 +339,11 @@ html:has(.fenetre[open]) { overflow: hidden; }
 .fenetre .logo-limea { width: 132px; margin-inline: auto; }
 .fenetre h2 {
   margin-top: 44px;
-  font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(40px, 4.6vw, 64px);
+  font-size: clamp(40px, 4.6vw, 62px);
   line-height: 1.08;
 }
-.fenetre .sous-titre { margin-top: 20px; color: var(--pale); }
+.fenetre .sous-titre { margin-top: 20px; color: var(--laiton); }
 
 /* Formulaire */
 .formulaire {
@@ -371,9 +357,9 @@ html:has(.fenetre[open]) { overflow: hidden; }
   display: block;
   margin-bottom: 10px;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.6;
-  letter-spacing: .28em;
+  letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--pale);
 }
@@ -381,7 +367,7 @@ html:has(.fenetre[open]) { overflow: hidden; }
   margin-left: 10px;
   font-weight: 400;
   font-style: italic;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -392,24 +378,24 @@ html:has(.fenetre[open]) { overflow: hidden; }
   padding: 17px 18px;
   border: 0;
   border-radius: 0;
-  background: rgba(239, 235, 227, .07);
-  color: var(--ivoire);
-  font-family: var(--texte);
-  font-size: 18px;
+  background: rgba(241, 236, 226, .08);
+  color: var(--blanc);
+  font-family: var(--serif);
+  font-size: 19px;
   line-height: 1.5;
   outline: none;
   resize: none;
-  transition: background-color .3s ease, box-shadow .3s ease;
+  transition: background-color .2s ease-out, box-shadow .2s ease-out;
   -webkit-appearance: none;
   appearance: none;
 }
 .champ textarea { min-height: 6.4em; field-sizing: content; }
 .champ input:focus,
 .champ textarea:focus {
-  background: rgba(239, 235, 227, .11);
-  box-shadow: inset 0 0 0 1px rgba(239, 235, 227, .42);
+  background: rgba(241, 236, 226, .12);
+  box-shadow: inset 0 0 0 1px rgba(201, 176, 124, .7);
 }
-.champ ::placeholder { color: rgba(239, 235, 227, .36); font-style: italic; opacity: 1; }
+.champ ::placeholder { color: rgba(241, 236, 226, .4); font-style: italic; opacity: 1; }
 .options {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -422,15 +408,15 @@ html:has(.fenetre[open]) { overflow: hidden; }
   justify-content: center;
   min-height: 68px;
   padding: 12px 8px;
-  background: rgba(239, 235, 227, .07);
+  background: rgba(241, 236, 226, .08);
   font-weight: 500;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.3;
   text-align: center;
   cursor: pointer;
-  transition: background-color .3s ease, color .3s ease;
+  transition: background-color .2s ease-out;
 }
-.options label:hover { background: rgba(239, 235, 227, .13); }
+.options label:hover { background: rgba(241, 236, 226, .14); }
 .options input {
   position: absolute;
   inset: 0;
@@ -440,7 +426,7 @@ html:has(.fenetre[open]) { overflow: hidden; }
   opacity: 0;
   cursor: pointer;
 }
-.options label:has(input:checked) { background: var(--ivoire); color: var(--nuit); }
+.options label:has(input:checked) { background: var(--ivoire); color: var(--vert); }
 .options label:has(input:focus-visible) { outline: 1px solid var(--ivoire); outline-offset: 4px; }
 .double {
   display: grid;
@@ -450,57 +436,55 @@ html:has(.fenetre[open]) { overflow: hidden; }
 .erreur-texte {
   display: none;
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
   color: var(--alerte);
 }
 .champ.erreur .erreur-texte { display: block; }
 .champ.erreur input,
 .champ.erreur textarea,
-.champ.erreur .options label { box-shadow: inset 0 0 0 1px rgba(233, 184, 176, .65); }
+.champ.erreur .options label { box-shadow: inset 0 0 0 1px rgba(240, 189, 180, .7); }
 .envoyer {
   margin-top: 14px;
   width: 100%;
   padding: 23px 20px;
   background: var(--ivoire);
-  color: var(--nuit);
+  color: var(--vert);
   font-weight: 600;
-  font-size: 12px;
-  letter-spacing: .34em;
+  font-size: 13px;
+  letter-spacing: .2em;
   text-transform: uppercase;
-  transition: background-color .3s ease, letter-spacing .5s ease;
+  transition: background-color .2s ease-out;
 }
-.envoyer:hover { background: #FFFFFF; letter-spacing: .44em; }
+.envoyer:hover { background: var(--laiton); }
 .envoyer[disabled] { opacity: .6; cursor: progress; }
-.envoi-erreur { text-align: center; font-size: 14px; font-style: italic; color: var(--alerte); }
+.envoi-erreur { text-align: center; font-size: 15px; font-style: italic; color: var(--alerte); }
 .mention {
   max-width: 58ch;
   margin: 6px auto 0;
   text-align: center;
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.65;
   color: var(--pale);
 }
 .mention button { font-style: italic; color: var(--clair); }
 .merci {
   margin-top: clamp(56px, 7vw, 88px);
-  font-family: var(--display);
   font-size: clamp(30px, 3.2vw, 44px);
   line-height: 1.2;
 }
 .merci:focus { outline: none; }
 
 /* Mentions légales : fenêtre claire */
-.fenetre--claire { background: var(--ivoire); color: var(--nuit); }
+.fenetre--claire { background: var(--ivoire); color: var(--vert); }
 .fenetre--claire .fermer { color: var(--gris); }
-.fenetre--claire .fermer:hover { color: var(--nuit); }
+.fenetre--claire .fermer:hover { color: var(--vert); }
 .legal { text-align: left; }
 .legal h2 { text-align: center; margin-top: 0; }
 .legal section { margin-top: 56px; }
 .legal h3 { color: var(--gris); margin-bottom: 14px; }
-.legal p { font-size: 16.5px; line-height: 1.75; }
+.legal p { font-size: 17.5px; line-height: 1.7; }
 .legal p + p { margin-top: 12px; }
-.a-completer { background: rgba(122, 46, 51, .12); padding: 0 .25em; }
 .legal a { font-style: italic; }
 
 /* ---------- Adaptations ---------- */
@@ -511,7 +495,7 @@ html:has(.fenetre[open]) { overflow: hidden; }
   .valeurs ul { flex-direction: column; align-items: center; gap: 26px; }
 }
 @media (max-width: 640px) {
-  body { font-size: 16px; }
+  body { font-size: 17px; }
   .associes-grille { grid-template-columns: minmax(0, 340px); }
   .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .double { grid-template-columns: 1fr; }
